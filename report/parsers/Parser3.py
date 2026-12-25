@@ -8,8 +8,8 @@ from bs4 import BeautifulSoup
 from seleniumbase import Driver
 
 OUTPUT_FILE = "kinopoisk_dataset_1000.csv"
-TARGET_NEW_MOVIES = 1000     # Добираем ровно 1000 новых фильмов
-MAX_RATING_THRESHOLD = 5.8   # Верхняя граница рейтинга Кинопоиска (низкий рейтинг)
+TARGET_NEW_MOVIES = 1000
+MAX_RATING_THRESHOLD = 5.8
 
 FIELDNAMES = [
     "kinopoisk_id",
@@ -25,17 +25,16 @@ FIELDNAMES = [
     "actor_1",
     "actor_2",
     "actor_3",
-    "budget",               # Число в $
-    "revenue_world",        # Число в $
-    "revenue_usa",          # Число в $
+    "budget",
+    "revenue_world",
+    "revenue_usa",
     "release_date_world",
-    "release_month",        # 1-12
+    "release_month",
     "production_companies"
 ]
 
 
 def init_csv():
-    """Создает CSV только если его вообще не было."""
     if not os.path.exists(OUTPUT_FILE):
         with open(OUTPUT_FILE, mode="w", encoding="utf-8-sig", newline="") as f:
             writer = csv.DictWriter(f, fieldnames=FIELDNAMES, delimiter=";")
@@ -43,7 +42,6 @@ def init_csv():
 
 
 def get_existing_ids() -> set:
-    """Считывает все ID, уже сохраненные в датасете."""
     if not os.path.exists(OUTPUT_FILE):
         return set()
     with open(OUTPUT_FILE, mode="r", encoding="utf-8-sig") as f:
@@ -64,7 +62,6 @@ def clean_currency_to_usd(text: str):
 
 
 def parse_runtime(duration_str: str, table_time: str) -> str:
-    """Корректный перевод 'X ч Y мин' в общее число минут."""
     if table_time:
         h_match = re.search(r"(\d+)\s*ч", table_time)
         m_match = re.search(r"(\d+)\s*мин", table_time)
@@ -133,7 +130,6 @@ def extract_table_field(soup: BeautifulSoup, label_name: str) -> str:
 
 
 def parse_studio_page(html: str) -> str:
-    """Извлекает студии производства со страницы /film/{id}/studio/."""
     if not html:
         return ""
     soup = BeautifulSoup(html, "html.parser")
@@ -261,26 +257,21 @@ def fetch_html_via_browser(driver, url: str) -> str:
 
 
 def get_candidate_urls(driver, existing_ids: set, target_pool=1600) -> list:
-    """
-    Собирает пул ссылок из глубины каталогов (страницы 7–25) по 8 жанрам,
-    где традиционно сосредоточены картины со средним и низким рейтингом.
-    """
     candidate_urls = []
     print(f"--- Сбор пула кандидатов из 8 жанров (глубокие страницы 7-25) ---")
 
     genres = [
-        "horror",      # Ужасы (хорроры категории B)
-        "comedy",      # Неудачные комедии
-        "action",      # Боевики со слабыми оценками
-        "sci-fi",      # Малобюджетная фантастика
-        "thriller",    # Триллеры
-        "fantasy",     # Фэнтези
-        "adventure",   # Приключения
-        "crime"        # Криминал
+        "horror",
+        "comedy",
+        "action",
+        "sci-fi",
+        "thriller",
+        "fantasy",
+        "adventure",
+        "crime"
     ]
 
     for genre in genres:
-        # Начинаем с 7 страницы, где рейтинг уже падает ниже 6.0
         for page in range(7, 26):
             if len(candidate_urls) >= target_pool:
                 break
@@ -330,12 +321,10 @@ def main():
     driver = Driver(uc=True, headless=False)
 
     try:
-        # 1. Собираем пул ссылок из разных жанров
         movie_urls = get_candidate_urls(driver, existing_ids=saved_ids, target_pool=1800)
 
         new_saved_counter = 0
 
-        # Открываем существующий файл на дозапись (mode="a")
         with open(OUTPUT_FILE, mode="a", encoding="utf-8-sig", newline="") as f:
             writer = csv.DictWriter(f, fieldnames=FIELDNAMES, delimiter=";")
 
@@ -344,7 +333,6 @@ def main():
                 if f_id in saved_ids:
                     continue
 
-                # Скачиваем основную страницу
                 html = fetch_html_via_browser(driver, url)
 
                 if not html or "showcaptcha" in html or "captcha" in html:
@@ -354,27 +342,22 @@ def main():
                         time.sleep(10)
                     html = driver.page_source
 
-                # Первичный парсинг без студий (для быстрой проверки рейтинга)
                 preliminary_data = parse_html_page(html, url, studios="")
                 if not preliminary_data:
                     continue
 
-                # ФИЛЬТР: Проверяем, что рейтинг действительно низкий
                 try:
                     r_kp = float(preliminary_data.get("rating_kp", 0))
                 except (ValueError, TypeError):
                     r_kp = 0.0
 
-                # Отсекаем фильмы выше 5.8 или без рейтинга
                 if not (0.5 <= r_kp <= MAX_RATING_THRESHOLD):
                     continue
 
-                # Только для прошедших проверку фильмов подтягиваем студии
                 studio_url = f"https://www.kinopoisk.ru/film/{f_id}/studio/"
                 studio_html = fetch_html_via_browser(driver, studio_url)
                 studios = parse_studio_page(studio_html)
 
-                # Финальная сборка объекта
                 preliminary_data["production_companies"] = studios
 
                 writer.writerow(preliminary_data)

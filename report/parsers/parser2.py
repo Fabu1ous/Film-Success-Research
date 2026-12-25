@@ -7,9 +7,8 @@ import time
 from bs4 import BeautifulSoup
 from seleniumbase import Driver
 
-# Тот же самый файл — данные будут дописываться в конец
 OUTPUT_FILE = "kinopoisk_dataset_1000.csv"
-TARGET_NEW_MOVIES = 1000  # Сколько именно НОВЫХ фильмов нужно добавить
+TARGET_NEW_MOVIES = 1000
 
 FIELDNAMES = [
     "kinopoisk_id",
@@ -25,17 +24,16 @@ FIELDNAMES = [
     "actor_1",
     "actor_2",
     "actor_3",
-    "budget",               # Число в $
-    "revenue_world",        # Число в $
-    "revenue_usa",          # Число в $
+    "budget",
+    "revenue_world",
+    "revenue_usa",
     "release_date_world",
-    "release_month",        # 1-12
+    "release_month",
     "production_companies"
 ]
 
 
 def init_csv():
-    """Создает CSV только если его вообще не было (не перезаписывает!)."""
     if not os.path.exists(OUTPUT_FILE):
         with open(OUTPUT_FILE, mode="w", encoding="utf-8-sig", newline="") as f:
             writer = csv.DictWriter(f, fieldnames=FIELDNAMES, delimiter=";")
@@ -43,7 +41,6 @@ def init_csv():
 
 
 def get_existing_ids() -> set:
-    """Считывает все ID, которые уже есть в файле, чтобы исключить дубли."""
     if not os.path.exists(OUTPUT_FILE):
         return set()
     with open(OUTPUT_FILE, mode="r", encoding="utf-8-sig") as f:
@@ -64,7 +61,6 @@ def clean_currency_to_usd(text: str):
 
 
 def parse_runtime(duration_str: str, table_time: str) -> str:
-    """Корректный перевод 'X ч Y мин' в общее число минут."""
     if table_time:
         h_match = re.search(r"(\d+)\s*ч", table_time)
         m_match = re.search(r"(\d+)\s*мин", table_time)
@@ -133,7 +129,6 @@ def extract_table_field(soup: BeautifulSoup, label_name: str) -> str:
 
 
 def parse_studio_page(html: str) -> str:
-    """Парсит студии из вкладки /studio/."""
     if not html:
         return ""
     soup = BeautifulSoup(html, "html.parser")
@@ -261,25 +256,19 @@ def fetch_html_via_browser(driver, url: str) -> str:
 
 
 def get_medium_movie_urls(driver, existing_ids: set, target_count=1000) -> list:
-    """
-    Собирает фильмы из различных жанров со средних страниц списков (стр. 2-15).
-    Это гарантирует попадание среднебюджетных фильмов вместо абсолютных блокбастеров.
-    """
     movie_urls = []
     print(f"--- Сбор {target_count} ссылок на СРЕДНИЕ фильмы из разных жанров ---")
 
-    # Списки жанров (хорроры критически важны для проверки Гипотезы 1)
     genre_lists = [
-        "https://www.kinopoisk.ru/lists/movies/genre--horror/?page={page}",     # Ужасы (для ROI)
-        "https://www.kinopoisk.ru/lists/movies/genre--comedy/?page={page}",     # Комедии
-        "https://www.kinopoisk.ru/lists/movies/genre--thriller/?page={page}",   # Триллеры
-        "https://www.kinopoisk.ru/lists/movies/genre--drama/?page={page}",      # Драмы
-        "https://www.kinopoisk.ru/lists/movies/genre--action/?page={page}",     # Боевики
-        "https://www.kinopoisk.ru/lists/movies/genre--sci-fi/?page={page}",     # Фантастика
+        "https://www.kinopoisk.ru/lists/movies/genre--horror/?page={page}",
+        "https://www.kinopoisk.ru/lists/movies/genre--comedy/?page={page}",
+        "https://www.kinopoisk.ru/lists/movies/genre--thriller/?page={page}",
+        "https://www.kinopoisk.ru/lists/movies/genre--drama/?page={page}",
+        "https://www.kinopoisk.ru/lists/movies/genre--action/?page={page}",
+        "https://www.kinopoisk.ru/lists/movies/genre--sci-fi/?page={page}",
     ]
 
     for template in genre_lists:
-        # Начинаем со 2-й страницы, пропуская верхушку топа
         for page in range(2, 16):
             if len(movie_urls) >= target_count:
                 break
@@ -304,7 +293,6 @@ def get_medium_movie_urls(driver, existing_ids: set, target_count=1000) -> list:
                     full_url = "https://www.kinopoisk.ru" + href.split("?")[0]
                     film_id = full_url.strip("/").split("/")[-1]
 
-                    # Проверяем, что фильма нет ни в старой базе, ни в текущем списке сбора
                     if film_id not in existing_ids and full_url not in movie_urls:
                         movie_urls.append(full_url)
                         found_on_page += 1
@@ -330,12 +318,10 @@ def main():
     driver = Driver(uc=True, headless=False)
 
     try:
-        # 1. Собираем ссылки именно на новые фильмы средней категории
         movie_urls = get_medium_movie_urls(driver, existing_ids=saved_ids, target_count=TARGET_NEW_MOVIES)
 
         new_saved_counter = 0
 
-        # Открываем файл в режиме ДОЗАПИСИ ("a")
         with open(OUTPUT_FILE, mode="a", encoding="utf-8-sig", newline="") as f:
             writer = csv.DictWriter(f, fieldnames=FIELDNAMES, delimiter=";")
 
@@ -346,7 +332,6 @@ def main():
 
                 print(f"[{idx}/{len(movie_urls)}] [Добавлено новых: {new_saved_counter}/{TARGET_NEW_MOVIES}] ID {f_id}...")
 
-                # Скачиваем основную страницу
                 html = fetch_html_via_browser(driver, url)
 
                 if not html or "showcaptcha" in html or "captcha" in html:
@@ -356,12 +341,10 @@ def main():
                         time.sleep(10)
                     html = driver.page_source
 
-                # Скачиваем страницу студий
                 studio_url = f"https://www.kinopoisk.ru/film/{f_id}/studio/"
                 studio_html = fetch_html_via_browser(driver, studio_url)
                 studios = parse_studio_page(studio_html)
 
-                # Парсинг через BeautifulSoup
                 movie_data = parse_html_page(html, url, studios=studios)
 
                 if movie_data:

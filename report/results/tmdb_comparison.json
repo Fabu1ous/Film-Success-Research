@@ -1,0 +1,26 @@
+{
+  "period": [
+    1980,
+    2025
+  ],
+  "kinopoisk": {
+    "n": 1257,
+    "spearman": 0.7063159322170742,
+    "genre_unknown_n": 0,
+    "horror_n": 325,
+    "other_n": 932,
+    "horror_median": 3.8302943333333332,
+    "other_median": 4.200306300519481,
+    "h1_p": 0.9964428733574314
+  },
+  "tmdb": {
+    "n": 12134,
+    "spearman": 0.7837175177739931,
+    "genre_unknown_n": 88,
+    "horror_n": 1476,
+    "other_n": 10570,
+    "horror_median": 1.582445705128205,
+    "other_median": 1.3764318974358973,
+    "h1_p": 0.0017780999014754878
+  }
+}

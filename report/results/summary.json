@@ -1,0 +1,634 @@
+{
+  "raw_n": 1995,
+  "raw_columns": 19,
+  "year_range": [
+    1922,
+    2026
+  ],
+  "missing": {
+    "site_id": 0,
+    "title_ru": 0,
+    "title_orig": 240,
+    "year": 1995,
+    "country": 0,
+    "genres": 0,
+    "film_length_min": 6,
+    "rating_kp": 14,
+    "votes_kp": 14,
+    "director": 0,
+    "actor_1": 0,
+    "actor_2": 1,
+    "actor_3": 1,
+    "budget": 536,
+    "revenue_world": 271,
+    "revenue_usa": 554,
+    "release_date_world": 0,
+    "release_month": 135,
+    "production_companies": 27
+  },
+  "complete_revenue": 1396,
+  "complete_budget_revenue": 1303,
+  "excluded_2026": 26,
+  "splits": {
+    "train": {
+      "n": 993,
+      "positive": 864
+    },
+    "validation": {
+      "n": 103,
+      "positive": 91
+    },
+    "test": {
+      "n": 181,
+      "positive": 150
+    }
+  },
+  "spearman_budget_revenue": 0.7015391504583695,
+  "median_revenue": 274325949.0,
+  "median_ratio": 4.180262152941176,
+  "positive_share": 0.86530931871574,
+  "hypotheses": [
+    {
+      "id": "H1",
+      "n_a": 333,
+      "n_b": 944,
+      "median_a": 3.9337966153846153,
+      "median_b": 4.2199555263529405,
+      "p": 0.9890564047316828,
+      "p_holm": 0.9890564047316828
+    },
+    {
+      "id": "H2",
+      "n_a": 542,
+      "n_b": 542,
+      "median_a": 0.44022477057995,
+      "median_b": 0.3869864832080118,
+      "ci": [
+        -0.04100967267042312,
+        0.14971932110845534
+      ]
+    },
+    {
+      "id": "H3",
+      "n_a": 254,
+      "n_b": 680,
+      "median_a": 363301600.0,
+      "median_b": 170350838.5,
+      "p": 1.7551121498537473e-46,
+      "p_holm": 1.0530672899122484e-45,
+      "adjusted_ratio": 0.7504448167542764,
+      "adjusted_ci": [
+        0.7061055383376826,
+        0.7975683412980604
+      ],
+      "adjusted_n": 1277
+    },
+    {
+      "id": "H4",
+      "n_a": 209,
+      "n_b": 1158,
+      "median_a": 314975955.0,
+      "median_b": 255614135.5,
+      "p": 8.402578475176065e-05,
+      "p_holm": 0.000252077354255282,
+      "adjusted_ratio": 1.2186802130592123,
+      "adjusted_ci": [
+        1.105629107939082,
+        1.3432908477513394
+      ],
+      "adjusted_n": 1277
+    },
+    {
+      "id": "H5",
+      "n_a": 786,
+      "n_b": 581,
+      "median_a": 320417493.5,
+      "median_b": 203388186.0,
+      "p": 6.495227124468867e-42,
+      "p_holm": 3.247613562234434e-41,
+      "adjusted_ratio": 1.328006245459123,
+      "adjusted_ci": [
+        1.1929069724307506,
+        1.4784058009023124
+      ],
+      "adjusted_n": 1277
+    },
+    {
+      "id": "H6",
+      "n_a": 545,
+      "n_b": 822,
+      "median_a": 279892281.0,
+      "median_b": 246315088.5,
+      "p": 3.6698170054243455e-06,
+      "p_holm": 1.4679268021697382e-05,
+      "adjusted_ratio": 1.174864737355394,
+      "adjusted_ci": [
+        1.0735910352407636,
+        1.2856917632249147
+      ],
+      "adjusted_n": 1277
+    },
+    {
+      "id": "H7",
+      "n_a": 476,
+      "n_b": 891,
+      "median_a": 273192058.0,
+      "median_b": 259368448.0,
+      "p": 0.26214630340722367,
+      "p_holm": 0.5242926068144473,
+      "adjusted_ratio": 1.0381115804723116,
+      "adjusted_ci": [
+        0.936747115541564,
+        1.15044459238893
+      ],
+      "adjusted_n": 1277
+    }
+  ],
+  "genre_summary": [
+    {
+      "genre": "g_action",
+      "n": 507,
+      "median_ratio": 3.518189230769231,
+      "positive_share": 0.8481262327416174,
+      "median_revenue": 368780809.0
+    },
+    {
+      "genre": "g_adventure",
+      "n": 474,
+      "median_ratio": 3.896554366666667,
+      "positive_share": 0.8860759493670886,
+      "median_revenue": 406281388.0
+    },
+    {
+      "genre": "g_animation",
+      "n": 155,
+      "median_ratio": 4.288583333333333,
+      "positive_share": 0.9354838709677419,
+      "median_revenue": 448191819.0
+    },
+    {
+      "genre": "g_biography",
+      "n": 34,
+      "median_ratio": 5.053392117673992,
+      "positive_share": 0.9117647058823529,
+      "median_revenue": 270879243.5
+    },
+    {
+      "genre": "g_comedy",
+      "n": 475,
+      "median_ratio": 4.25368238,
+      "positive_share": 0.888421052631579,
+      "median_revenue": 275698039.0
+    },
+    {
+      "genre": "g_crime",
+      "n": 151,
+      "median_ratio": 4.042439862068965,
+      "positive_share": 0.8940397350993378,
+      "median_revenue": 251171807.0
+    },
+    {
+      "genre": "g_detective",
+      "n": 149,
+      "median_ratio": 4.759349485714286,
+      "positive_share": 0.8926174496644296,
+      "median_revenue": 181466833.0
+    },
+    {
+      "genre": "g_drama",
+      "n": 335,
+      "median_ratio": 4.77995636,
+      "positive_share": 0.8776119402985074,
+      "median_revenue": 277931578.0
+    },
+    {
+      "genre": "g_family",
+      "n": 236,
+      "median_ratio": 4.233764313620253,
+      "positive_share": 0.9279661016949152,
+      "median_revenue": 365336792.0
+    },
+    {
+      "genre": "g_fantasy",
+      "n": 314,
+      "median_ratio": 3.903929441818182,
+      "positive_share": 0.8535031847133758,
+      "median_revenue": 354375848.5
+    },
+    {
+      "genre": "g_history",
+      "n": 37,
+      "median_ratio": 5.220797820224719,
+      "positive_share": 0.8108108108108109,
+      "median_revenue": 321306305.0
+    },
+    {
+      "genre": "g_horror",
+      "n": 333,
+      "median_ratio": 3.9337966153846153,
+      "positive_share": 0.7507507507507507,
+      "median_revenue": 75505977.0
+    },
+    {
+      "genre": "g_music",
+      "n": 26,
+      "median_ratio": 5.916156881788618,
+      "positive_share": 1.0,
+      "median_revenue": 346116464.5
+    },
+    {
+      "genre": "g_musical",
+      "n": 50,
+      "median_ratio": 4.825398346487722,
+      "positive_share": 0.88,
+      "median_revenue": 394817297.0
+    },
+    {
+      "genre": "g_romance",
+      "n": 150,
+      "median_ratio": 5.386430972222222,
+      "positive_share": 0.9133333333333333,
+      "median_revenue": 288549996.5
+    },
+    {
+      "genre": "g_scifi",
+      "n": 343,
+      "median_ratio": 3.4143018875,
+      "positive_share": 0.8221574344023324,
+      "median_revenue": 371923060.0
+    },
+    {
+      "genre": "g_sport",
+      "n": 21,
+      "median_ratio": 4.277676,
+      "positive_share": 1.0,
+      "median_revenue": 283128128.0
+    },
+    {
+      "genre": "g_thriller",
+      "n": 330,
+      "median_ratio": 3.7025759863636365,
+      "positive_share": 0.8454545454545455,
+      "median_revenue": 232471466.5
+    },
+    {
+      "genre": "g_war",
+      "n": 35,
+      "median_ratio": 5.49084745,
+      "positive_share": 0.8,
+      "median_revenue": 304320254.0
+    }
+  ],
+  "month_summary": [
+    {
+      "month": 1,
+      "n": 82,
+      "median_revenue": 98391175.5
+    },
+    {
+      "month": 2,
+      "n": 75,
+      "median_revenue": 253625427.0
+    },
+    {
+      "month": 3,
+      "n": 104,
+      "median_revenue": 205716955.0
+    },
+    {
+      "month": 4,
+      "n": 76,
+      "median_revenue": 310440112.0
+    },
+    {
+      "month": 5,
+      "n": 169,
+      "median_revenue": 352616690.0
+    },
+    {
+      "month": 6,
+      "n": 183,
+      "median_revenue": 304320254.0
+    },
+    {
+      "month": 7,
+      "n": 122,
+      "median_revenue": 295292197.5
+    },
+    {
+      "month": 8,
+      "n": 82,
+      "median_revenue": 195924223.0
+    },
+    {
+      "month": 9,
+      "n": 124,
+      "median_revenue": 215171582.0
+    },
+    {
+      "month": 10,
+      "n": 105,
+      "median_revenue": 211817906.0
+    },
+    {
+      "month": 11,
+      "n": 109,
+      "median_revenue": 334035947.0
+    },
+    {
+      "month": 12,
+      "n": 136,
+      "median_revenue": 294726580.5
+    }
+  ],
+  "descriptive_revenue": {
+    "n": 1367,
+    "median": 261572744.0,
+    "q25": 129291949.5,
+    "q75": 426965904.0,
+    "mean": 338037310.82297003,
+    "max": 2925466085.0
+  },
+  "regression": [
+    {
+      "model": "Median",
+      "validation_r2": -0.00046175612294341306,
+      "r2": -0.001398237815565695,
+      "mae_log": 0.8883688900262935,
+      "mae_million": 276.3715254751382,
+      "median_factor": 1.873628336937777,
+      "within_2x": 0.5524861878453039
+    },
+    {
+      "model": "Ridge",
+      "validation_r2": 0.5502647639959268,
+      "r2": 0.5622562404992708,
+      "mae_log": 0.6175222485969354,
+      "mae_million": 219.09533697111877,
+      "median_factor": 1.6830204083078166,
+      "within_2x": 0.6464088397790055
+    },
+    {
+      "model": "RandomForest",
+      "validation_r2": 0.621273254085138,
+      "r2": 0.4681349741398132,
+      "mae_log": 0.6392711707938797,
+      "mae_million": 212.02131244566547,
+      "median_factor": 1.6344266181105376,
+      "within_2x": 0.6298342541436464
+    },
+    {
+      "model": "GradientBoosting",
+      "validation_r2": 0.5833553552309136,
+      "r2": 0.39160452112667254,
+      "mae_log": 0.6533189368607767,
+      "mae_million": 218.5362590821363,
+      "median_factor": 1.661920548971286,
+      "within_2x": 0.6243093922651933
+    }
+  ],
+  "classification": [
+    {
+      "model": "Majority",
+      "validation_auc": 0.5,
+      "auc": 0.5,
+      "average_precision": 0.8287292817679558,
+      "accuracy": 0.8287292817679558,
+      "balanced_accuracy": 0.5,
+      "precision": 0.8287292817679558,
+      "recall": 1.0,
+      "f1_positive": 0.9063444108761329,
+      "f1_negative": 0.0,
+      "confusion": [
+        [
+          0,
+          31
+        ],
+        [
+          0,
+          150
+        ]
+      ]
+    },
+    {
+      "model": "LogisticRegression",
+      "validation_auc": 0.8205128205128206,
+      "auc": 0.6083870967741936,
+      "average_precision": 0.8891190843379753,
+      "accuracy": 0.5524861878453039,
+      "balanced_accuracy": 0.5124731182795699,
+      "precision": 0.8349514563106796,
+      "recall": 0.5733333333333334,
+      "f1_positive": 0.6798418972332015,
+      "f1_negative": 0.25688073394495414,
+      "confusion": [
+        [
+          14,
+          17
+        ],
+        [
+          64,
+          86
+        ]
+      ]
+    },
+    {
+      "model": "RandomForest",
+      "validation_auc": 0.8525641025641026,
+      "auc": 0.5935483870967742,
+      "average_precision": 0.8784313208886759,
+      "accuracy": 0.5524861878453039,
+      "balanced_accuracy": 0.5508602150537634,
+      "precision": 0.8556701030927835,
+      "recall": 0.5533333333333333,
+      "f1_positive": 0.6720647773279352,
+      "f1_negative": 0.2956521739130435,
+      "confusion": [
+        [
+          17,
+          14
+        ],
+        [
+          67,
+          83
+        ]
+      ]
+    },
+    {
+      "model": "GradientBoosting",
+      "validation_auc": 0.8406593406593407,
+      "auc": 0.6163440860215054,
+      "average_precision": 0.8999305972346452,
+      "accuracy": 0.8121546961325967,
+      "balanced_accuracy": 0.5539784946236559,
+      "precision": 0.8452380952380952,
+      "recall": 0.9466666666666667,
+      "f1_positive": 0.8930817610062893,
+      "f1_negative": 0.22727272727272727,
+      "confusion": [
+        [
+          5,
+          26
+        ],
+        [
+          8,
+          142
+        ]
+      ]
+    }
+  ],
+  "best_regression": "RandomForest",
+  "best_classification": "RandomForest",
+  "threshold": 0.6100000000000001,
+  "ablation": [
+    {
+      "group": "all",
+      "n_features": 39,
+      "validation_r2": 0.621273254085138,
+      "validation_auc": 0.8525641025641026,
+      "test_r2": 0.4681349741398132,
+      "test_auc": 0.5935483870967742
+    },
+    {
+      "group": "budget_only",
+      "n_features": 1,
+      "validation_r2": 0.466526032079534,
+      "validation_auc": 0.6684981684981686,
+      "test_r2": 0.41031997487370586,
+      "test_auc": 0.6555913978494623
+    },
+    {
+      "group": "nonprice_block_only",
+      "n_features": 26,
+      "validation_r2": 0.48971659006884505,
+      "validation_auc": 0.7838827838827839,
+      "test_r2": 0.31621750330795784,
+      "test_auc": 0.5101075268817205
+    },
+    {
+      "group": "without_budget",
+      "n_features": 38,
+      "validation_r2": 0.4714029952147132,
+      "validation_auc": 0.8021978021978022,
+      "test_r2": 0.3985929629692323,
+      "test_auc": 0.510752688172043
+    },
+    {
+      "group": "without_nonprice_block",
+      "n_features": 13,
+      "validation_r2": 0.47939604254745727,
+      "validation_auc": 0.7225274725274725,
+      "test_r2": 0.4803460345305892,
+      "test_auc": 0.6320430107526883
+    }
+  ],
+  "regression_train": {
+    "r2": 0.8524463788601336,
+    "mae_log": 0.27069507164021195,
+    "mae_million": 67.80766172667988,
+    "median_factor": 1.196551346931235,
+    "within_2x": 0.9305135951661632
+  },
+  "regression_importance": {
+    "g_horror": 0.4366405647565211,
+    "log_budget": 0.25544133208667213,
+    "year": 0.05179929362754578,
+    "film_length_min": 0.049789795646009855,
+    "act_prev_logrev": 0.02927116682056821,
+    "is_usa": 0.018890684709134548,
+    "month_sin": 0.017363838261573946,
+    "month_cos": 0.017064282177243754,
+    "n_genres": 0.015929977696286207,
+    "dir_prev_logrev": 0.014887544486334416,
+    "act_prev_films": 0.012888769462621533,
+    "n_companies": 0.009901920039593353,
+    "n_countries": 0.009887912183004369,
+    "g_comedy": 0.009496106009980243,
+    "is_major": 0.007955464948175147,
+    "g_thriller": 0.005354578664054385,
+    "is_franchise": 0.004393028850790808,
+    "g_detective": 0.004103003940686458,
+    "g_action": 0.004049175014698221,
+    "dir_prev_films": 0.003419207327465863,
+    "g_fantasy": 0.003040235156282254,
+    "g_drama": 0.002574069680300026,
+    "g_adventure": 0.0024137778381262045,
+    "g_crime": 0.0023533898565645988,
+    "g_scifi": 0.002304961408120291,
+    "is_summer": 0.002119553239184508,
+    "g_animation": 0.0019051880279860973,
+    "age_proxy": 0.0016150663512958265,
+    "g_romance": 0.0014076734843727658,
+    "is_holiday": 0.0005266887271918684,
+    "g_family": 0.00037987287873710073,
+    "g_musical": 0.00032746477688119655,
+    "g_war": 0.00025906385946573146,
+    "g_history": 0.00015923905087492004,
+    "g_biography": 3.766944840153647e-05,
+    "g_sport": 2.4956890316046354e-05,
+    "g_music": 2.3482616938735477e-05,
+    "month_missing": 0.0,
+    "is_russia": 0.0
+  },
+  "classification_train": {
+    "auc": 0.9994078380706288,
+    "average_precision": 0.9999119342115717,
+    "accuracy": 0.8559919436052367,
+    "balanced_accuracy": 0.9172453703703703,
+    "precision": 1.0,
+    "recall": 0.8344907407407407,
+    "f1_positive": 0.9097791798107255,
+    "f1_negative": 0.6433915211970075,
+    "confusion": [
+      [
+        129,
+        0
+      ],
+      [
+        143,
+        721
+      ]
+    ]
+  },
+  "classification_importance": {
+    "log_budget": 0.1228536509956758,
+    "year": 0.08738927096596935,
+    "g_horror": 0.08622148890996645,
+    "film_length_min": 0.07840088898263019,
+    "act_prev_logrev": 0.07471703361188813,
+    "dir_prev_logrev": 0.04736981520506682,
+    "act_prev_films": 0.04602618371063954,
+    "month_sin": 0.04247229054831381,
+    "n_companies": 0.04202437621063304,
+    "age_proxy": 0.041049667855258924,
+    "month_cos": 0.040531260287249266,
+    "n_genres": 0.034117536998033535,
+    "dir_prev_films": 0.03266449557686652,
+    "is_major": 0.02835531857762397,
+    "n_countries": 0.02832293376771212,
+    "is_franchise": 0.0208173277312618,
+    "g_scifi": 0.01502802248683418,
+    "g_thriller": 0.012385139503768702,
+    "g_drama": 0.01237133974623874,
+    "g_detective": 0.011997616131836022,
+    "g_action": 0.011610122586142956,
+    "g_comedy": 0.011143553778687572,
+    "g_fantasy": 0.010518188941402749,
+    "is_summer": 0.009136543879698176,
+    "g_adventure": 0.008751227271880253,
+    "g_family": 0.00808909220121099,
+    "g_romance": 0.007551206787089524,
+    "g_crime": 0.0066188742209675605,
+    "is_holiday": 0.00627984158376143,
+    "is_usa": 0.0037706011517763356,
+    "g_animation": 0.003276425786388397,
+    "g_history": 0.0029069817464904015,
+    "g_war": 0.0028573798758249904,
+    "g_music": 0.0008552455710997406,
+    "g_biography": 0.000688955033751457,
+    "g_musical": 0.00047389285932042586,
+    "g_sport": 0.0003487555298819919,
+    "is_russia": 7.453391158045885e-06,
+    "month_missing": 0.0
+  }
+}

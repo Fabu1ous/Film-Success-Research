@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+.idea/
+.ipynb_checkpoints/
+.env
+data/processed/
+data/raw/tmdb/
+models/
+~$*
+kinopoisk_dataset_1000.csv

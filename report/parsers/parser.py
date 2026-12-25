@@ -23,11 +23,11 @@ FIELDNAMES = [
     "actor_1",
     "actor_2",
     "actor_3",
-    "budget",               # Число в $
-    "revenue_world",        # Число в $
-    "revenue_usa",          # Число в $
+    "budget",
+    "revenue_world",
+    "revenue_usa",
     "release_date_world",
-    "release_month",        # 1-12
+    "release_month",
     "production_companies"
 ]
 
@@ -60,11 +60,6 @@ def clean_currency_to_usd(text: str):
 
 
 def parse_runtime(duration_str: str, table_time: str) -> str:
-    """
-    Переводит '2 ч 42 мин', '3 ч 1 мин', '148 мин'
-    в единый формат общего числа минут.
-    """
-    # 1. Парсинг из строки таблицы (например, '3 ч 1 мин' или '148 мин')
     if table_time:
         h_match = re.search(r"(\d+)\s*ч", table_time)
         m_match = re.search(r"(\d+)\s*мин", table_time)
@@ -79,7 +74,6 @@ def parse_runtime(duration_str: str, table_time: str) -> str:
         if num_match:
             return num_match.group(1)
 
-    # 2. Парсинг из ISO 8601 строки (например, 'PT2H42M' или 'PT181M')
     if duration_str:
         h = re.search(r"(\d+)H", duration_str)
         m = re.search(r"(\d+)M", duration_str)
@@ -114,7 +108,6 @@ def extract_month_from_date(date_text: str):
 
 
 def extract_table_field(soup: BeautifulSoup, label_name: str) -> str:
-    """Точечно находит значение по точному лейблу в таблице энциклопедии."""
     table = soup.find(attrs={"data-test-id": "encyclopedic-table"})
     search_root = table if table else soup
 
@@ -135,13 +128,11 @@ def extract_table_field(soup: BeautifulSoup, label_name: str) -> str:
 
 
 def parse_studio_page(html: str) -> str:
-    """Извлекает студии производства со страницы /film/{id}/studio/."""
     if not html:
         return ""
     soup = BeautifulSoup(html, "html.parser")
     companies = []
 
-    # Способ 1: Ссылки /company/ внутри блока 'Производство'
     for tag in soup.find_all(lambda t: t.name in ["td", "div", "b", "h2", "span"] and "производство" in t.get_text(strip=True).lower()):
         container = tag.find_parent(["tr", "div"])
         if container:
@@ -153,7 +144,6 @@ def parse_studio_page(html: str) -> str:
         if companies:
             break
 
-    # Способ 2: Текстовый разбор блока «Производство: 1. ... 2. ...»
     if not companies:
         text = soup.get_text(separator="\n", strip=True)
         match = re.search(r"Производство:(.*?)(?:Спецэффекты|Студия дубляжа|Прокат|Назад|$)", text, re.DOTALL | re.IGNORECASE)
@@ -220,7 +210,6 @@ def parse_html_page(html: str, url: str, studios: str = "") -> dict:
     raw_release = extract_table_field(soup, "Премьера в мире") or json_ld_data.get("datePublished", "")
     raw_time = extract_table_field(soup, "Время")
 
-    # Полное время в минутах
     film_length_min = parse_runtime(json_ld_data.get("duration", ""), raw_time)
     release_date_clean, release_month = extract_month_from_date(raw_release)
 
@@ -333,7 +322,6 @@ def main():
 
                 print(f"[{idx}/{len(movie_urls)}] ID {f_id}...")
 
-                # 1. Быстрый сбор основной страницы фильма
                 html = fetch_html_via_browser(driver, url)
 
                 if not html or "showcaptcha" in html or "captcha" in html:
@@ -343,12 +331,10 @@ def main():
                         time.sleep(10)
                     html = driver.page_source
 
-                # 2. Мгновенный сбор страницы студий (/film/{ID}/studio/)
                 studio_url = f"https://www.kinopoisk.ru/film/{f_id}/studio/"
                 studio_html = fetch_html_via_browser(driver, studio_url)
                 studios = parse_studio_page(studio_html)
 
-                # 3. Парсинг через BeautifulSoup
                 movie_data = parse_html_page(html, url, studios=studios)
 
                 if movie_data:
